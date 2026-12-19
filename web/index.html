@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ledgerd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-left">
+    <h1>ledgerd</h1>
+    <p class="subtitle">Double&#8209;entry ledger service</p>
+  </div>
+  <div class="masthead-right">
+    <span class="verdict-label">Reconciliation</span>
+    <span class="verdict" id="verdict" data-state="pending">checking</span>
+    <span class="verdict-detail" id="verdict-detail">&nbsp;</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="panel">
+    <h2>Chart of accounts</h2>
+    <table class="ledger-table" id="accounts-table">
+      <thead>
+        <tr>
+          <th>Account</th>
+          <th>Class</th>
+          <th class="num">Balance</th>
+        </tr>
+      </thead>
+      <tbody id="accounts-body">
+        <tr><td colspan="3" class="empty">loading</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Post a payment</h2>
+    <form id="transfer-form" autocomplete="off">
+      <div class="field">
+        <label for="from">Debit from</label>
+        <select id="from" required></select>
+      </div>
+      <div class="field">
+        <label for="to">Credit to</label>
+        <select id="to" required></select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="amount">Amount</label>
+          <input id="amount" type="text" inputmode="decimal" value="25.00" required>
+        </div>
+        <div class="field">
+          <label for="fee">Fee to revenue</label>
+          <input id="fee" type="text" inputmode="decimal" value="0.00">
+        </div>
+      </div>
+      <div class="field">
+        <label for="narration">Narration</label>
+        <input id="narration" type="text" value="console payment">
+      </div>
+      <div class="field">
+        <label for="idem">Idempotency key</label>
+        <input id="idem" type="text" placeholder="blank for none">
+      </div>
+      <div class="actions">
+        <button type="submit" id="submit-once">Post once</button>
+        <button type="button" id="submit-twice">Post twice with one key</button>
+      </div>
+    </form>
+    <div class="result" id="transfer-result" hidden></div>
+  </section>
+
+  <section class="panel wide">
+    <h2>Proofs</h2>
+    <ul class="proofs" id="proofs"></ul>
+  </section>
+
+  <section class="panel wide">
+    <h2>Journal</h2>
+    <table class="ledger-table journal" id="journal-table">
+      <thead>
+        <tr>
+          <th>Reference</th>
+          <th>Narration</th>
+          <th>Postings</th>
+          <th class="num">Posted</th>
+        </tr>
+      </thead>
+      <tbody id="journal-body">
+        <tr><td colspan="4" class="empty">loading</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Trial balance</h2>
+    <table class="ledger-table" id="trial-table">
+      <thead>
+        <tr>
+          <th>Class</th>
+          <th class="num">Debits</th>
+          <th class="num">Credits</th>
+          <th class="num">Net</th>
+        </tr>
+      </thead>
+      <tbody id="trial-body">
+        <tr><td colspan="4" class="empty">loading</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Reconciliation report</h2>
+    <dl class="stats" id="recon-stats"></dl>
+    <div id="recon-detail"></div>
+    <div class="actions">
+      <button type="button" id="recheck">Run reconciliation</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Go, Postgres, no ORM, no floating point.</span>
+  <a href="https://github.com/gafeh/ledgerd">github.com/gafeh/ledgerd</a>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

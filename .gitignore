@@ -2,6 +2,9 @@
 bin/
 *.exe
 .env
+.env.example
 .idea/
 .vscode/
 '@ | Set-Content -Encoding utf8 .gitignore
+.vercel
+.env*
