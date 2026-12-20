@@ -8,3 +8,5 @@ bin/
 '@ | Set-Content -Encoding utf8 .gitignore
 .vercel
 .env*
+
+.env.vercel
